@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet for highlight.js syntax highlighting theme -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+</head>
+<body>
+  <!-- Main container for the entire application -->
+  <aside id="sidebar" class="sidebar collapsed">
+        <div class="sidebar-header">
+            <button id="sidebar-toggle" class="sidebar-toggle">
+                <svg class="hamburger-icon" width="20" height="20" viewBox="0 0 24 24">
+                    <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <button id="new-chat-btn" class="new-chat-btn">
+                <svg class="plus-icon" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#4b89e6"/>
+                            <stop offset="100%" stop-color="#8432e7"/>
+                        </linearGradient>
+                        <mask id="plus-mask">
+                            <rect width="20" height="20" fill="white"/>
+                            <line x1="10" y1="5" x2="10" y2="15" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="5" y1="10" x2="15" y2="10" stroke="black" stroke-width="2.5" stroke-linecap="round"/>
+                        </mask>
+                    </defs>
+                    <circle cx="10" cy="10" r="9" fill="url(#grad)" mask="url(#plus-mask)"/>
+                </svg>
+                <span class="new-chat-text">New Chat</span>
+            </button>
+        </div>
+
+        <div class="sidebar-content">
+            <div id="chat-list" class="chat-list">
+                <!-- Chat items will be populated here -->
+            </div>
+        </div>
+    </aside>
+    <div class="app-container">
+        <!-- The main view where the chat or initial greeting is displayed -->
+        <main class="chat-view">
+            <!-- Initial view shown before any messages are sent -->
+            <div id="initial-view">
+                <h1 class="greeting">Hello, Ghost</h1>
+                <p class="subtitle">How can I help you today?</p>
+            </div>
+            <!-- Container for chat messages, initially hidden -->
+            <div id="chat-box"></div>
+        </main>
+
+        <!-- Container for the user input field and buttons -->
+        <!-- In index.html, modify the footer section -->
+        <footer class="input-area">
+          <form id="chat-form">
+            <div class="input-container">
+              <textarea id="user-input" placeholder="Ask me anything..." rows="1"></textarea>
+              <button type="submit" id="send-btn" aria-label="Send message">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+                </svg>
+              </button>
+            </div>
+            <p class="disclaimer">This bot may make mistakes. Consider checking important information.</p>
+          </form>
+        </footer>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it-footnote/dist/markdown-it-footnote.min.js"></script>
+
+    <!-- Main application script -->
+    <script src="script.js"></script>
+</body>
+</html>
