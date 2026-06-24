@@ -4,6 +4,7 @@
   "main": "server.js",
   "type": "module",
   "dependencies": {
+    "@libsql/client": "^0.14.0",
     "better-sqlite3": "^12.2.0",
     "body-parser": "^1.20.3",
     "cors": "^2.8.5",

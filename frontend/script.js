@@ -1,3 +1,7 @@
+const API_BASE_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? 'http://localhost:3000/api'
+  : '/api';
+
 // DOM element references
 const chatBox = document.getElementById("chat-box");
 const userInput = document.getElementById("user-input");
@@ -218,7 +222,7 @@ function addCopyButtons(scope) {
 
 async function checkBackendConnection() {
   try {
-    const response = await fetch('http://localhost:3000/conversations');
+    const response = await fetch(`${API_BASE_URL}/conversations`);
     return response.ok;
   } catch (error) {
     return false;
@@ -259,7 +263,7 @@ async function sendMessage(e) {
     // Create conversation if it doesn't exist (only on first message)
     if (!currentConversationId) {
       const title = text.slice(0, 30) + (text.length > 30 ? '...' : '');
-      const convResponse = await fetch('http://localhost:3000/conversations', {
+      const convResponse = await fetch(`${API_BASE_URL}/conversations`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title })
@@ -278,7 +282,7 @@ async function sendMessage(e) {
     await saveMessageToDatabase('user', text);
 
     // Start streaming request to AI
-    const aiResponse = await fetch("http://localhost:3000/chat", {
+    const aiResponse = await fetch(`${API_BASE_URL}/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages })
@@ -316,7 +320,7 @@ async function saveMessageToDatabase(role, content) {
     if (!currentConversationId) return;
 
     try {
-        await fetch(`http://localhost:3000/conversations/${currentConversationId}/messages`, {
+        await fetch(`${API_BASE_URL}/conversations/${currentConversationId}/messages`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ role, content })
@@ -774,7 +778,7 @@ sidebar.addEventListener('transitionend', (e) => {
 
 async function loadConversations() {
     try {
-        const response = await fetch('http://localhost:3000/conversations');
+        const response = await fetch(`${API_BASE_URL}/conversations`);
         conversations = await response.json();
         renderConversationList();
     } catch (error) {
@@ -828,7 +832,7 @@ function createChatListItem(conversation) {
 
 async function deleteConversation(id) {
     try {
-        await fetch(`http://localhost:3000/conversations/${id}`, {
+        await fetch(`${API_BASE_URL}/conversations/${id}`, {
             method: 'DELETE'
         });
 
@@ -844,7 +848,7 @@ async function deleteConversation(id) {
 
 async function loadConversation(id) {
     try {
-        const response = await fetch(`http://localhost:3000/conversations/${id}`);
+        const response = await fetch(`${API_BASE_URL}/conversations/${id}`);
         const conversation = await response.json();
 
         // Hide initial view
